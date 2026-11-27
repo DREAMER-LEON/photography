@@ -437,6 +437,9 @@
   }
   .footer-meta .line { display: block; }
   .footer-meta .muted { color: var(--ink-3); font-family: var(--serif); font-style: italic; }
+  /* 不蒜子访问计数：脚本未返回数据前先隐藏，避免闪现空数字 */
+  #busuanzi_container_site_pv,
+  #busuanzi_container_site_uv { display: none; }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 900px) {
@@ -672,6 +675,7 @@
     <span class="line">摄影 · Leon</span>
     <span class="line muted">Made with light, time, and silence.</span>
     <span class="line muted">© 2026 · 所有图像版权归原作者所有</span>
+    <span class="line"><span id="busuanzi_container_site_pv">本站访问 <span id="busuanzi_value_site_pv"></span> 次</span><span id="busuanzi_container_site_uv"> · 访客 <span id="busuanzi_value_site_uv"></span> 人</span></span>
   </div>
 </footer>
 
@@ -858,5 +862,6 @@
   bgm.addEventListener('play', removeListeners);
 })();
 </script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
