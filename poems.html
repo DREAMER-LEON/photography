@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>诗 — 拾光集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --ink: #1A1A1F;
+    --ink-2: #6B6B70;
+    --ink-3: #A8A6A0;
+    --hair: #E8E6E2;
+    --hair-strong: #D8D5CF;
+    --serif: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+    --serif-cn: 'Noto Serif SC', 'Fraunces', Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 5px;
+  }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 40px;
+    background: rgba(250, 250, 248, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s var(--ease), padding 0.4s var(--ease);
+  }
+  .nav.scrolled { border-bottom-color: var(--hair); padding: 16px 40px; }
+
+  .mark {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 19px;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .mark .cn { font-family: var(--serif-cn); font-weight: 500; }
+  .mark .dot { color: var(--ink-3); font-size: 14px; }
+
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--ink-2);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.3s var(--ease);
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a[aria-current="page"] { color: var(--ink); }
+  .nav-links a[aria-current="page"]::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -8px;
+    height: 1px;
+    background: var(--ink);
+  }
+  .nav-links .num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink-3);
+    margin-right: 6px;
+    font-size: 12px;
+  }
+
+  /* ---------- Poetry page ---------- */
+  .poetry {
+    padding: 170px 8vw 96px;
+  }
+  .poetry-inner { max-width: 680px; margin: 0 auto; }
+  .poetry-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--hair);
+    margin-bottom: 8px;
+  }
+  .poetry-label {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .poetry-title {
+    font-family: var(--serif-cn);
+    font-weight: 300;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+  .poetry-count {
+    font-family: var(--serif-cn);
+    font-size: 14px;
+    color: var(--ink-2);
+    letter-spacing: 0.12em;
+  }
+  .poem {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .poem:last-child { border-bottom: 0; padding-bottom: 0; }
+  .poem-body {
+    max-width: 34em;
+    font-family: var(--serif-cn);
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 2.1;
+    letter-spacing: 0.035em;
+    color: var(--ink);
+  }
+  .poem-stanza + .poem-stanza { margin-top: 26px; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1s var(--ease), transform 1s var(--ease);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    border-top: 1px solid var(--hair);
+    padding: 80px 8vw 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+  }
+  .footer-mark {
+    font-family: var(--serif-cn);
+    font-weight: 300;
+    font-size: 32px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  .footer-mark em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-3);
+    margin-left: 12px;
+  }
+  .footer-meta {
+    text-align: right;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.8;
+  }
+  .footer-meta .line { display: block; }
+  .footer-meta .muted { color: var(--ink-3); font-family: var(--serif); font-style: italic; }
+  #busuanzi_container_site_pv,
+  #busuanzi_container_site_uv { display: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .nav { padding: 16px 20px; }
+    .nav.scrolled { padding: 12px 20px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 12px; }
+    .nav-links .num { display: none; }
+    .poetry { padding: 130px 7vw 64px; }
+    .poem { padding: 48px 0; }
+    .poem-body { font-size: 16px; line-height: 2; }
+    .footer { grid-template-columns: 1fr; text-align: left; }
+    .footer-meta { text-align: left; }
+  }
+
+  /* ---------- Audio toggle ---------- */
+  .audio-wrap {
+    position: fixed;
+    bottom: 28px;
+    left: 28px;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .audio-hint {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    pointer-events: none;
+  }
+  .audio-wrap.hint .audio-hint { opacity: 1; transform: none; }
+  .audio-hint-inner { display: inline-block; }
+  .audio-wrap.hint .audio-hint-inner { animation: breathe 3.4s ease-in-out infinite; }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.4; }
+    50%      { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .audio-hint { transition: none; }
+    .audio-wrap.hint .audio-hint-inner { animation: none; opacity: 0.75; }
+  }
+  .audio-btn {
+    position: relative;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--hair-strong);
+    background: rgba(250,250,248,0.72);
+    color: var(--ink);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  @media (hover: hover) {
+    .audio-btn:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+  }
+  .audio-btn svg { stroke: var(--ink); transition: stroke 0.3s var(--ease); }
+  .audio-btn .eq { display: none; }
+  .audio-btn.playing .play { display: none; }
+  .audio-btn.playing .eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .audio-btn .eq span {
+    width: 2px; background: currentColor; border-radius: 1px;
+    animation: eq 1s ease-in-out infinite;
+  }
+  .audio-btn .eq span:nth-child(1) { height: 60%; animation-delay: -0.4s; }
+  .audio-btn .eq span:nth-child(2) { height: 100%; animation-delay: -0.2s; }
+  .audio-btn .eq span:nth-child(3) { height: 75%; animation-delay: -0.6s; }
+  .audio-btn .eq span:nth-child(4) { height: 50%; animation-delay: 0s; }
+  @keyframes eq { 0%,100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .audio-btn .eq span { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<audio id="bgm" src="bgm.m4a" loop preload="none"></audio>
+<div class="audio-wrap hint" id="audioWrap">
+  <button class="audio-btn" id="audioBtn" aria-label="播放/暂停背景音乐">
+    <svg class="play" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 5l12 7-12 7V5z" fill="currentColor" stroke="none"/></svg>
+    <div class="eq"><span></span><span></span><span></span><span></span></div>
+  </button>
+  <span class="audio-hint"><span class="audio-hint-inner">点击开启音乐</span></span>
+</div>
+
+<nav class="nav" id="nav">
+  <a href="index.html#top" class="mark">
+    <span class="cn">拾光集</span>
+    <span class="dot">·</span>
+    <em style="font-family:var(--serif);font-style:italic;font-weight:300;font-size:14px;color:var(--ink-3);">leon</em>
+  </a>
+  <div class="nav-links">
+    <a href="index.html#s1"><span class="num">i.</span>广州</a>
+    <a href="index.html#s2"><span class="num">ii.</span>故乡</a>
+    <a href="index.html#s3"><span class="num">iii.</span>长夜</a>
+    <a href="poems.html" aria-current="page">诗</a>
+  </div>
+</nav>
+
+<main class="poetry" id="top">
+  <div class="poetry-inner">
+    <div class="poetry-head reveal">
+      <div>
+        <div class="poetry-label">Poems</div>
+        <h1 class="poetry-title">诗</h1>
+      </div>
+      <div class="poetry-count">六首</div>
+    </div>
+
+    <article class="poem reveal">
+      <div class="poem-body">
+        <p class="poem-stanza">我不想和你<br>聊诗歌和远方<br>聊人生和哲学<br>聊爱情和梦想</p>
+        <p class="poem-stanza">我只想和你<br>聊阳光打在你脸上<br>聊想吃的白米饭<br>聊苹果、香蕉<br>还有剥开橘子时溅出的清香</p>
+        <p class="poem-stanza">或者，静静地<br>坐在你身边<br>一起看云</p>
+      </div>
+    </article>
+
+    <article class="poem reveal">
+      <div class="poem-body">
+        <p class="poem-stanza">我梦见老鼠<br>啃掉我半个梦</p>
+        <p class="poem-stanza">梦见鲨鱼<br>灰色的鱼鳍掠过深海<br>而我从未见过海</p>
+        <p class="poem-stanza">梦见你<br>从凛冽的北方<br>寄来的雪花</p>
+        <p class="poem-stanza">又梦见许多人<br>忘记许多人</p>
+        <p class="poem-stanza">是否也有人<br>梦见我<br>忘记我</p>
+      </div>
+    </article>
+
+    <article class="poem reveal">
+      <div class="poem-body">
+        <p class="poem-stanza">秋日乘上一列驶向广州的火车<br>载着蓝天，载着绿地<br>载着一座红色的桥<br>轰——<br>隧道把整个秋天吞下<br>黑暗的尽头<br>是我的夏日</p>
+      </div>
+    </article>
+
+    <article class="poem reveal">
+      <div class="poem-body">
+        <p class="poem-stanza">月亮在星星身上游泳<br>太阳为大海溺下它的头颅<br>今夜，大地又因谁而哭泣<br>昨日被阴雨淋湿的少年<br>就由我来咽下你未竟的梦想<br>再看一眼西飞的鸟群<br>攥住你的纸和笔<br>用你的身体去穿过<br>去流泪 去歌唱<br>趁大雾还未散尽<br>请大声欢笑<br>摇醒月亮</p>
+      </div>
+    </article>
+
+    <article class="poem reveal">
+      <div class="poem-body">
+        <p class="poem-stanza">风声布满整个天空<br>是落叶的哭号<br>是婴儿的啼哭<br>它也敲打着旅人的门窗</p>
+        <p class="poem-stanza">走在深夜的长街上<br>朋友<br>你是否感到疲倦</p>
+        <p class="poem-stanza">路灯把影子拉得很长<br>是西飞的鸟儿<br>是出海的渔人</p>
+        <p class="poem-stanza">如果春天要来<br>那么大地就使它<br>一点点完成</p>
+      </div>
+    </article>
+
+    <article class="poem reveal">
+      <div class="poem-body">
+        <p class="poem-stanza">周末<br>用寂寞和宁静浇灌<br>便长出诗句<br>想起你<br>衣裳上片片的洁白<br>已长成<br>朵朵未来的玫瑰</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-mark">拾光集 <em>leon</em></div>
+  <div class="footer-meta">
+    <span class="line">摄影与诗 · Leon</span>
+    <span class="line muted">Made with light, time, and silence.</span>
+    <span class="line muted">© 2026 · 所有图像与文字版权归原作者所有</span>
+    <span class="line"><span id="busuanzi_container_site_pv">本站访问 <span id="busuanzi_value_site_pv"></span> 次</span><span id="busuanzi_container_site_uv"> · 访客 <span id="busuanzi_value_site_uv"></span> 人</span></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    if (window.scrollY > 20) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveals = document.querySelectorAll('.reveal');
+  if (reduced) {
+    reveals.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+    reveals.forEach(el => io.observe(el));
+  }
+
+  const bgm = document.getElementById('bgm');
+  const audioBtn = document.getElementById('audioBtn');
+  const audioWrap = document.getElementById('audioWrap');
+  let started = false;
+  let playPending = false;
+
+  function markPlaying() {
+    audioBtn.classList.add('playing');
+    audioWrap.classList.remove('hint');
+    started = true;
+    removeListeners();
+  }
+
+  function playBgm() {
+    if (playPending || !bgm.paused) return;
+    playPending = true;
+    let p;
+    try { p = bgm.play(); } catch (err) { playPending = false; return; }
+    if (p && typeof p.then === 'function') {
+      p.then(() => { playPending = false; markPlaying(); })
+       .catch(() => {
+         playPending = false;
+         setTimeout(() => {
+           if (bgm.paused && !started) bgm.play().then(markPlaying).catch(() => {});
+         }, 320);
+       });
+    } else {
+      playPending = false;
+      if (!bgm.paused) markPlaying();
+    }
+  }
+
+  function toggleBgm() {
+    if (bgm.paused) playBgm();
+    else { bgm.pause(); audioBtn.classList.remove('playing'); }
+  }
+
+  audioBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleBgm(); });
+
+  function tryAutoplay(e) {
+    if (e && e.target && e.target.nodeType === 1 && audioWrap.contains(e.target)) return;
+    if (started) { removeListeners(); return; }
+    playBgm();
+  }
+  function removeListeners() {
+    window.removeEventListener('scroll', tryAutoplay);
+    document.removeEventListener('click', tryAutoplay);
+    document.removeEventListener('keydown', tryAutoplay);
+    window.removeEventListener('touchstart', tryAutoplay);
+  }
+  window.addEventListener('scroll', tryAutoplay, { passive: true });
+  document.addEventListener('click', tryAutoplay);
+  document.addEventListener('keydown', tryAutoplay);
+  window.addEventListener('touchstart', tryAutoplay, { passive: true });
+  bgm.addEventListener('play', removeListeners);
+})();
+</script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</body>
+</html>
