@@ -6,7 +6,7 @@
 <!-- 本站只有浅色一套设计。声明 color-scheme 可避免浏览器在系统暗色模式下
      对 button 等表单控件套用暗色默认样式，导致图标颜色失真。 -->
 <meta name="color-scheme" content="light">
-<title>拾光集 — Leon 的摄影</title>
+<title>拾光集 — Leon 的摄影与诗</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
@@ -406,6 +406,77 @@
   }
   .lb-counter .cur { color: var(--ink); }
 
+  /* ---------- Keyboard focus ---------- */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 5px;
+  }
+
+  /* ---------- Poetry ---------- */
+  .poetry {
+    padding: 120px 8vw 96px;
+    border-top: 1px solid var(--hair);
+    scroll-margin-top: 72px;
+  }
+  .poetry-inner { max-width: 1120px; margin: 0 auto; }
+  .poetry-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .poetry-title {
+    font-family: var(--serif-cn);
+    font-weight: 300;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+  .poetry-count {
+    font-family: var(--serif-cn);
+    font-size: 14px;
+    color: var(--ink-2);
+    letter-spacing: 0.12em;
+  }
+  .poem {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.1fr);
+    gap: 64px;
+    padding: 64px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .poem:last-child { border-bottom: 0; padding-bottom: 0; }
+  .poem-title {
+    max-width: 16em;
+    font-family: var(--serif-cn);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.65;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+  }
+  .poem-body {
+    max-width: 34em;
+    font-family: var(--serif-cn);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 2.05;
+    letter-spacing: 0.035em;
+    color: var(--ink);
+  }
+  .poem-stanza + .poem-stanza { margin-top: 24px; }
+
+  @media (max-width: 900px) {
+    .poetry { padding: 80px 6vw 64px; }
+    .poem { grid-template-columns: 1fr; gap: 28px; padding: 48px 0; }
+    .poem-title { max-width: none; font-size: 20px; }
+    .poem-body { font-size: 16px; line-height: 2; }
+  }
+
   /* ---------- Footer ---------- */
   .footer {
     border-top: 1px solid var(--hair);
@@ -568,6 +639,7 @@
     <a href="#s1"><span class="num">i.</span>广州</a>
     <a href="#s2"><span class="num">ii.</span>故乡</a>
     <a href="#s3"><span class="num">iii.</span>长夜</a>
+    <a href="#poems">诗</a>
   </div>
 </nav>
 
@@ -668,13 +740,79 @@
   </div>
 </section>
 
+<!-- Poetry -->
+<section class="poetry" id="poems" aria-labelledby="poetry-title">
+  <div class="poetry-inner">
+    <div class="poetry-head reveal">
+      <div>
+        <div class="series-label">Poems</div>
+        <h2 class="poetry-title" id="poetry-title">诗</h2>
+      </div>
+      <div class="poetry-count">六首</div>
+    </div>
+
+    <div class="poetry-list">
+      <article class="poem reveal" aria-labelledby="poem-03-title">
+        <h3 class="poem-title" id="poem-03-title">我不想和你聊诗歌和远方</h3>
+        <div class="poem-body">
+          <p class="poem-stanza">我不想和你<br>聊诗歌和远方<br>聊人生和哲学<br>聊爱情和梦想</p>
+          <p class="poem-stanza">我只想和你<br>聊阳光打在你脸上<br>聊想吃的白米饭<br>聊苹果、香蕉<br>还有剥开橘子时溅出的清香</p>
+          <p class="poem-stanza">或者，静静地<br>坐在你身边<br>一起看云</p>
+        </div>
+      </article>
+
+      <article class="poem reveal" aria-labelledby="poem-05-title">
+        <h3 class="poem-title" id="poem-05-title">我梦见老鼠啃掉我半个梦</h3>
+        <div class="poem-body">
+          <p class="poem-stanza">我梦见老鼠<br>啃掉我半个梦</p>
+          <p class="poem-stanza">梦见鲨鱼<br>灰色的鱼鳍掠过深海<br>而我从未见过海</p>
+          <p class="poem-stanza">梦见你<br>从凛冽的北方<br>寄来的雪花</p>
+          <p class="poem-stanza">又梦见许多人<br>忘记许多人</p>
+          <p class="poem-stanza">是否也有人<br>梦见我<br>忘记我</p>
+        </div>
+      </article>
+
+      <article class="poem reveal" aria-labelledby="poem-07-title">
+        <h3 class="poem-title" id="poem-07-title">秋日乘上一列驶向广州的火车</h3>
+        <div class="poem-body">
+          <p class="poem-stanza">载着蓝天，载着绿地<br>载着一座红色的桥<br>轰——<br>隧道把整个秋天吞下<br>黑暗的尽头<br>是我的夏日</p>
+        </div>
+      </article>
+
+      <article class="poem reveal" aria-labelledby="poem-04-title">
+        <h3 class="poem-title" id="poem-04-title">月亮在星星身上游泳</h3>
+        <div class="poem-body">
+          <p class="poem-stanza">太阳为大海溺下它的头颅<br>今夜，大地又因谁而哭泣<br>昨日被阴雨淋湿的少年<br>就由我来咽下你未竟的梦想<br>再看一眼西飞的鸟群<br>攥住你的纸和笔<br>用你的身体去穿过<br>去流泪 去歌唱<br>趁大雾还未散尽<br>请大声欢笑<br>摇醒月亮</p>
+        </div>
+      </article>
+
+      <article class="poem reveal" aria-labelledby="poem-08-title">
+        <h3 class="poem-title" id="poem-08-title">风声布满整个天空</h3>
+        <div class="poem-body">
+          <p class="poem-stanza">是落叶的哭号<br>是婴儿的啼哭<br>它也敲打着旅人的门窗</p>
+          <p class="poem-stanza">走在深夜的长街上<br>朋友<br>你是否感到疲倦</p>
+          <p class="poem-stanza">路灯把影子拉得很长<br>是西飞的鸟儿<br>是出海的渔人</p>
+          <p class="poem-stanza">如果春天要来<br>那么大地就使它<br>一点点完成</p>
+        </div>
+      </article>
+
+      <article class="poem reveal" aria-labelledby="poem-02-title">
+        <h3 class="poem-title" id="poem-02-title">周末</h3>
+        <div class="poem-body">
+          <p class="poem-stanza">用寂寞和宁静浇灌<br>便长出诗句<br>想起你<br>衣裳上片片的洁白<br>已长成<br>朵朵未来的玫瑰</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- Footer -->
 <footer class="footer">
   <div class="footer-mark">拾光集 <em>leon</em></div>
   <div class="footer-meta">
-    <span class="line">摄影 · Leon</span>
+    <span class="line">摄影与诗 · Leon</span>
     <span class="line muted">Made with light, time, and silence.</span>
-    <span class="line muted">© 2026 · 所有图像版权归原作者所有</span>
+    <span class="line muted">© 2026 · 所有图像与文字版权归原作者所有</span>
     <span class="line"><span id="busuanzi_container_site_pv">本站访问 <span id="busuanzi_value_site_pv"></span> 次</span><span id="busuanzi_container_site_uv"> · 访客 <span id="busuanzi_value_site_uv"></span> 人</span></span>
   </div>
 </footer>
